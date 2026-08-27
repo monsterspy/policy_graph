@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLIS — Policy Intelligence &amp; Local Intervention System</title>
+<meta name="description" content="POLIS is an auditable city graph that ranks heat-vulnerable areas in Indian cities and cites the government evidence behind every recommendation. Companion page for the GCI World 2026 final presentation.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="ribbon">
+  <div class="wrap">
+    <div>POLIS &nbsp;·&nbsp; GCI World 2026 &nbsp;·&nbsp; Final presentation companion</div>
+    <div class="right">Arjun Rana &nbsp;·&nbsp; India</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- HERO                                                          -->
+<!-- ============================================================ -->
+<section class="hero">
+  <div class="eyebrow">Policy Intelligence &amp; Local Intervention System</div>
+  <h1>Before every heatwave, Indian city leaders must decide which areas get health and cooling resources first — and justify that decision with evidence.</h1>
+  <p class="lede">The evidence exists, fragmented across separate public systems. POLIS is an auditable city graph that ranks heat-vulnerable areas in Indian cities and cites the government source behind every recommendation.</p>
+  <div class="thesis">
+    <strong>The data exists.</strong> POLIS makes the decision <strong>connected, explainable, and defensible.</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ONE-PAGER PREVIEW                                             -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">1</span>The 2-minute pitch (one slide)</h2>
+  <p class="sub">This is the final slide presented to the GCI World 2026 panel. Every claim on this page can be traced back to it.</p>
+  <figure class="figure">
+    <img src="assets/onepager.png" alt="POLIS GCI one-pager slide preview">
+  </figure>
+  <div class="downloads">
+    <div class="dl">
+      <a href="assets/POLIS_2min_OnePager.pdf">Download 2-min one-pager (PDF)</a>
+      <div class="desc">The single slide used in the presentation.</div>
+    </div>
+    <div class="dl">
+      <a href="assets/POLIS_full_deck.pdf">Download 13-slide backup deck (PDF)</a>
+      <div class="desc">Detailed technical deck kept in reserve for Q&amp;A.</div>
+    </div>
+    <div class="dl">
+      <a href="assets/POLIS_full_deck.pptx">Download 13-slide deck (PPTX)</a>
+      <div class="desc">Source PowerPoint for the backup deck.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- WHAT THE PROTOTYPE PRODUCES — the "one real result"           -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">2</span>One real result the prototype produces</h2>
+  <p class="sub">POLIS is not a proposal — it already ranks Delhi districts on compound heat-health risk using only official public data. This is the decision it defends.</p>
+
+  <div class="card">
+    <h3>North East Delhi ranks #1 &nbsp;·&nbsp; priority score 80 / 100</h3>
+    <p><strong>Why:</strong> compound pressure across five driver dimensions — flood-and-waterlogging risk, health-access gap, air-monitoring gap, demographic vulnerability, and heat exposure baseline. There is a 17-point gap between North East and the median Delhi district.</p>
+    <p><strong>Recommended bundle:</strong> flood-and-waterlogging readiness &nbsp;·&nbsp; heat-health preparedness &nbsp;·&nbsp; health-system response &nbsp;·&nbsp; outreach to vulnerable groups.</p>
+    <p><strong>Every action</strong> traces back to a policy measure and a cited evidence chunk from an official source (Census 2011, DDMA, CPCB / DPCC, Delhi Health portal, or NDMA policy corpus).</p>
+  </div>
+
+  <figure class="figure">
+    <img src="assets/charts/delhi_priority_scores.png" alt="Delhi districts ranked by prototype priority score, North East highest">
+    <figcaption>Prototype priority ranking across 9 Delhi districts. Weighted rubric applied over graph-derived risk features. Not a government allocation order — a defensible starting point for one.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <img src="assets/charts/risk_driver_heatmap.png" alt="9-by-5 heatmap of Delhi districts against five risk drivers">
+    <figcaption>Compound risk overlap. Every district shows pressure on 3+ driver dimensions — no single-risk story. This is why the priority score is a weighted rubric, not a single-indicator ranking.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<!-- HOW IT WORKS                                                  -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">3</span>How the graph works</h2>
+  <p class="sub">POLIS is a Neo4j knowledge graph — 955 typed nodes, 1,256 typed relationships. When a user asks "where to intervene first, what to do, and why", the system traverses an evidence chain, not a document store.</p>
+
+  <div class="chain">Area  ──AREA_HAS_RISK──▸  RiskFactor  ◂──MEASURE_TARGETS_RISK──  PolicyMeasure  ──DEFINES_INTERVENTION──▸  Intervention
+                                                              ▲
+                                                              │  SUPPORTS
+                                              EvidenceChunk  ─┘
+                                                    ▲
+                                                    │  HAS_CHUNK
+                                              PolicyDocument</div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>What the graph <em>does</em> claim</h3>
+      <p>This area has this risk. This policy document recommends this measure for this class of risk. Therefore this measure is worth inspecting for this area.</p>
+    </div>
+    <div class="card">
+      <h3>What the graph does <em>not</em> claim</h3>
+      <p>That any specific policy has already been implemented in a Delhi district. Recommendation retrieval and deployment records are deliberately kept separate.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>The one exception:</strong> Ahmedabad carries a <code>HAS_POLICY_CASE</code> edge that no Delhi district has — because Ahmedabad's Heat Action Plan is a published, externally evaluated deployment (associated with a statistically meaningful summer-mortality reduction in a 2016 Lancet Planetary Health evaluation). Ahmedabad is a <span class="tag built">reference case</span>. Delhi is a <span class="tag proposed">decision target</span>. Different semantics, different edges.
+  </div>
+
+  <figure class="figure">
+    <img src="assets/charts/graph_composition.png" alt="Node and relationship composition of the POLIS knowledge graph">
+    <figcaption>Graph composition — 955 nodes across 13 label types, 1,256 relationships across 14 typed edges. Evidence chunks and policy structure dominate the graph, which is what powers explainable decision support.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<!-- NEO4J BLOOM                                                   -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">4</span>The graph, in Neo4j Bloom</h2>
+  <p class="sub">Live traversal from an <code>Area</code> node through its risk factors, policy measures, and cited evidence chunks. Node colour = label type. This is what a policy analyst would inspect in a live audit.</p>
+  <div class="bloom">
+    <img src="assets/bloom_screenshot.png" alt="Neo4j Bloom visualisation of a POLIS traversal">
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- METHOD                                                        -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">5</span>Method — where the priority score comes from</h2>
+  <p class="sub">The score is deliberately explainable. Weights are transparent, inputs are inspectable, and every edge weight comes from a documented public-data rule.</p>
+
+  <div class="card">
+    <h3>Priority score = weighted sum of five risk drivers</h3>
+    <p class="mono" style="font-size:13px; color:var(--ink); background:var(--bg-soft); padding:14px; border-radius:6px;">
+      prototype_priority_score = <br>
+      &nbsp;&nbsp;0.25 × flood_risk_score<br>
+      &nbsp;&nbsp;+ 0.20 × demographic_vulnerability_score<br>
+      &nbsp;&nbsp;+ 0.20 × health_access_gap_score<br>
+      &nbsp;&nbsp;+ 0.15 × air_monitoring_gap_score<br>
+      &nbsp;&nbsp;+ 0.20 × heat_citywide_baseline_score
+    </p>
+    <p>Every input is derived from a public source with visible rules — DDMA / IFC flood-zoning evidence, Census 2011 age structure, Delhi Health portal facility density, CPCB / DPCC station coverage, and a citywide heat baseline. Weights are prototype values; production weights would come from stakeholder workshops with city agencies.</p>
+  </div>
+
+  <div class="card">
+    <h3>Why a Knowledge Graph + GraphRAG?</h3>
+    <p>The problem is relational — areas, risks, facilities, policies, interventions, and evidence are connected entities. A graph makes those links explicit and inspectable. A flat table hides them. A pure vector database cannot traverse a policy chain. GraphRAG retrieves the full evidence <em>path</em>, not just a chunk.</p>
+  </div>
+
+  <div class="card">
+    <h3>Why Node2Vec for Policy Twins?</h3>
+    <p>Unsupervised similarity, no outcome labels yet available. Method: biased random walks (p = 1.0, q = 0.75) → co-occurrence matrix → PPMI to remove frequency bias → SVD reduction to 16 dimensions → cosine similarity. This is the GloVe idea applied to a graph. Deterministic, reproducible with a fixed seed, honest at the current graph scale.</p>
+  </div>
+
+  <div class="card">
+    <h3>How is the LLM used, and how is hallucination prevented?</h3>
+    <p>A three-call pipeline over precomputed graph snapshots — parse intent, apply the fixed weighted rubric, phrase the answer. Facts come from the graph via structured output tied to node IDs. If the graph does not contain a fact, the LLM cannot produce it.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- POLICY TWINS                                                  -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">6</span>Policy Twins — cross-city learning</h2>
+  <p class="sub">A Policy Twin is a place with similar problem structure — not a place that has already solved the problem. The graph identifies comparable local conditions and retrieves policy actions worth inspecting.</p>
+
+  <figure class="figure">
+    <img src="assets/charts/north_east_policy_twins.png" alt="Node2Vec similarity ranking for North East Delhi">
+    <figcaption>North East Delhi's closest structural twin is East Delhi — shared flood-plus-health-access-plus-heat pressure profile. Policy teams rarely start from a blank page; twin retrieval surfaces what a comparable district has already tried.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <img src="assets/charts/ahmedabad_policy_twins.png" alt="Node2Vec similarity ranking for Ahmedabad's heat-action case">
+    <figcaption>Ahmedabad is the cross-city bridge — its Heat Action Plan is one of the few Indian cases with published outcome evidence. Twin retrieval shows which Delhi districts share Ahmedabad's problem structure, and therefore which cited interventions are candidates worth inspecting.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<!-- JAPAN REFERENCE                                               -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">7</span>Japan reference — Tokyo built as proof of the pattern</h2>
+  <p class="sub">Before bringing this home, I built a Tokyo reference graph on official Japanese public data. Ten wards connected into one decision-ready view — the operating model Japan lets a city stand up.</p>
+
+  <figure class="figure">
+    <img src="assets/charts/tokyo_evidence.png" alt="Tokyo wards, care facilities per 10k residents versus emergency shelters per 10k residents">
+    <figcaption>Care facilities and emergency shelters per 10,000 residents, per Tokyo ward. Every ward is measurable on service density, heat exposure, and demographic vulnerability — at once — because the sources join on a single area key.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>Adachi ward, one connected query:</strong> 23.9% aged 65 or above &nbsp;·&nbsp; ≈703,000 residents &nbsp;·&nbsp; 7.6 care facilities per 10k &nbsp;·&nbsp; 3.0 shelters per 10k &nbsp;·&nbsp; WBGT summer maximum 34.2 °C &nbsp;·&nbsp; 30 hours above the danger threshold of 31 °C. That row is only computable when the systems are connected.
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>TOPPAN — study-tour anchor</h3>
+      <p>Unified national-identity records; the same architectural bet on trusted, connected data — applied to identity in Japan, and applicable to city climate-health data in India.</p>
+    </div>
+    <div class="card">
+      <h3>Toyota Tsusho — study-tour anchor</h3>
+      <p>An enterprise AI sandbox running on trusted policy corpora. The tour insight: <em>trustworthy AI begins with governed, connected data.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- EDA + REPRODUCIBILITY                                         -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">8</span>Exploratory analysis &amp; reproducibility</h2>
+  <p class="sub">The prototype is fully reproducible from the repo. Below are the EDA artifacts and quality-check reports produced during the build.</p>
+
+  <ul class="plain">
+    <li><strong>India graph EDA notebook</strong> &nbsp;·&nbsp; <code>notebooks/INDIA_Graph_Data_Dictionary_EDA.ipynb</code> — graph load QC, label distributions, edge integrity, orphan detection.</li>
+    <li><strong>Data-mart EDA notebook</strong> &nbsp;·&nbsp; <code>notebooks/POLIS_Data_Mart_EDA.ipynb</code> — normalised mart profiling for Census, Delhi Health, CPCB, DDMA, and policy tables.</li>
+    <li><strong>Graph quality reports</strong> &nbsp;·&nbsp; <code>reports/india_graph/eda/</code> — CSV summaries of node counts, edge counts, quality checks, LLM field completeness, lineage summary, caveats.</li>
+    <li><strong>GraphRAG output for North East Delhi</strong> &nbsp;·&nbsp; <code>reports/india_graph/graphrag/north_east_first_graphrag.md</code> — full traced answer with cited evidence chunks and policy paths.</li>
+    <li><strong>Policy-Twin Node2Vec report</strong> &nbsp;·&nbsp; <code>reports/india_graph/POLICY_TWIN_NODE2VEC_REPORT.md</code> — walks, PPMI settings, SVD dimensions, top similarities.</li>
+    <li><strong>Neo4j Bloom sanity check</strong> &nbsp;·&nbsp; <code>reports/india_graph/NEO4J_BLOOM_SANITY_CHECK.md</code> — visual verification checklist against the loaded graph.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Reproducibility:</strong> the full pipeline is scripted end-to-end. <code>scripts/build_india_service_risk_mart.py</code> → <code>scripts/build_india_graph_staging.py</code> → <code>scripts/load_india_graph_neo4j.py</code> → <code>scripts/query_india_graphrag.py</code> → <code>scripts/run_policy_twin_node2vec.py</code>. Fixed random seeds. No live LLM required for the ranked demo — everything is pre-materialised.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- GUARDRAILS                                                    -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">9</span>Guardrails — the caveats stated up front</h2>
+  <p class="sub">A public-sector AI system should preserve uncertainty, not hide it. These limits travel with the product.</p>
+  <ul class="plain">
+    <li><strong>Decision support, not causal proof.</strong> POLIS can recommend what to inspect and where to prioritise. It cannot yet prove a specific intervention caused a specific outcome in a specific Delhi district. That is what the proposed Japan collaboration exists to close.</li>
+    <li><strong>Census 2011 is a historical baseline</strong> — not 2026 population. Ward-level and newer projections are the next data upgrade.</li>
+    <li><strong>Facility geocoding is incomplete.</strong> Address-based joins are used until better coordinates land.</li>
+    <li><strong>Air layer measures station coverage, not exposure.</strong> AQI-over-time exposure is a future upgrade.</li>
+    <li><strong>Flood layer is district evidence, not polygon geometry.</strong> Waterlogging polygons and a hydraulic layer are the next upgrade.</li>
+    <li><strong>Prototype-only priority weights.</strong> Production weights would come from stakeholder workshops with commissioner and DMA offices.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- PROPOSED JAPAN COLLABORATION                                  -->
+<!-- ============================================================ -->
+<section>
+  <h2><span class="num">10</span>Proposed Japan collaboration</h2>
+  <p class="sub">A validation pilot where each partner plays a clear role. Nothing on this page implies any institution has agreed.</p>
+
+  <div class="two-col">
+    <div class="card"><h3>University of Tokyo</h3><p>Could support methodological validation — the equivalent of what the 2016 Lancet Planetary Health team did for Ahmedabad's Heat Action Plan.</p></div>
+    <div class="card"><h3>JICA</h3><p>Could convene the Japanese and Indian public-sector partners for schema adaptation and field evaluation.</p></div>
+    <div class="card"><h3>Indian city, DMA, health authorities</h3><p>Share the local data and know the on-ground decisions. Own the deployment.</p></div>
+    <div class="card"><h3>Four measurable outcomes</h3><p>Decision speed &nbsp;·&nbsp; evidence traceability &nbsp;·&nbsp; planner-judged usefulness &nbsp;·&nbsp; vulnerable-population coverage per rupee spent.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer>
+  <div class="thanks">Thank you.</div>
+  <div>Arjun Rana &nbsp;·&nbsp; GCI World 2026 &nbsp;·&nbsp; University of Tokyo &nbsp;·&nbsp; India cohort.</div>
+  <div style="margin-top:6px;">This page is a companion to the 2-minute presentation and does not replace it. Every number here is reproducible from the code and data in this repository.</div>
+</footer>
+
+</body>
+</html>

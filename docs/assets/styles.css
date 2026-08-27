@@ -1,0 +1,277 @@
+/* POLIS — GCI World 2026 companion page.
+   Palette matches the presentation slide (teal primary + ink text).
+   Layout is a single-column scroll — designed to look credible on both
+   a judge's phone and a laptop projector. */
+
+:root {
+  --ink:       #0A1F2A;
+  --body:      #34495A;
+  --muted:     #6B7C8A;
+  --hair:      #DDE3E8;
+  --bg:        #FFFFFF;
+  --bg-soft:   #F5F8FA;
+  --primary:   #0E7A82;
+  --primary-d: #0B4F55;
+  --accent:    #E8C547;
+  --heat:      #C25A2D;
+  --card:      #FFFFFF;
+  --shadow:    0 1px 3px rgba(10,31,42,0.06), 0 6px 24px rgba(10,31,42,0.05);
+  --radius:    12px;
+  --max:       960px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--body);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; border-bottom: 1px dotted var(--primary); }
+a:hover { color: var(--primary-d); border-bottom-style: solid; }
+
+img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; background: var(--bg-soft); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+
+/* --- Top ribbon --- */
+.ribbon {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+.ribbon .wrap { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.ribbon .right { opacity: 0.85; font-weight: 400; }
+
+/* --- Hero --- */
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 60px 20px 40px;
+}
+.hero .eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.hero .lede {
+  font-size: 18px;
+  color: var(--body);
+  margin: 0 0 24px;
+  max-width: 720px;
+}
+.hero .thesis {
+  background: var(--ink);
+  color: #fff;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  border-left: 4px solid var(--accent);
+  max-width: 720px;
+}
+.hero .thesis strong { color: var(--accent); }
+
+/* --- Sections --- */
+section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px 20px;
+  border-top: 1px solid var(--hair);
+}
+section h2 {
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+section h2 .num {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 10px;
+  vertical-align: 2px;
+}
+section .sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+/* --- KPI grid --- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+}
+.kpi .val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.kpi .lbl {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 720px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 30px; }
+  .hero .lede { font-size: 16px; }
+}
+
+/* --- Card --- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  margin: 16px 0;
+}
+.card h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; }
+.card p { margin: 8px 0 0; }
+
+/* --- Two column --- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+/* --- Chain diagram --- */
+.chain {
+  background: var(--bg-soft);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  padding: 20px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.7;
+}
+
+/* --- Chart caption --- */
+.figure { margin: 20px 0; }
+.figure figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* --- Bloom section --- */
+.bloom {
+  background: #101820;
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.bloom img { margin: 0 auto; max-width: 640px; border-radius: 8px; }
+
+/* --- Downloads --- */
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+@media (max-width: 720px) { .downloads { grid-template-columns: 1fr; } }
+.dl {
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: var(--card);
+  border-bottom: 3px solid var(--primary);
+}
+.dl a { border: 0; font-weight: 700; color: var(--primary-d); }
+.dl .desc { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* --- Callout --- */
+.callout {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 15px;
+}
+.callout strong { color: var(--ink); }
+
+/* --- Footer --- */
+footer {
+  max-width: var(--max);
+  margin: 40px auto 60px;
+  padding: 30px 20px 0;
+  border-top: 1px solid var(--hair);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+footer .thanks {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* --- Small utility classes --- */
+.mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--bg-soft);
+  color: var(--primary-d);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+.tag.proposed { background: #FFF3E1; color: var(--heat); }
+.tag.built    { background: #E1F1F2; color: var(--primary-d); }
+
+hr { border: 0; border-top: 1px solid var(--hair); margin: 30px 0; }
+ul.plain { list-style: none; padding: 0; margin: 8px 0; }
+ul.plain li { padding: 6px 0; border-bottom: 1px dashed var(--hair); }
+ul.plain li:last-child { border-bottom: 0; }
